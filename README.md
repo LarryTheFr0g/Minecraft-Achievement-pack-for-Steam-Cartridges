@@ -1,23 +1,26 @@
 # Minecraft (java) [Achievement pack](https://github.com/gunCannoli/steam-cartridges/blob/main/Achievements.md#achievement-packs) for [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges)
 
-**Contains:**\
-Achievement pack, updated to latest version\
+##Contains:\
+Achievement pack with Icons, ingame descriptions and Achievements Global Unlock % (not exactly accurate as I could not find much data)\
 A Wrapper that manages logging of achievements\
 \
-**Achievement Detection:**\
-if Steam Cartridges is pointed at Minecrafts log file it causes a crash, the powershell script handles this by sifting trough the log file in the background, while the game is running, and logging just the achievements into a seperate file\
+##Achievement Detection:
+A PowerShell wrapper scans games latest.log for chat logs of "[System] [CHAT] X has made the advancement [Achievement Name]" and logs just the advancement name to .minecraft/logs/my-advancements.log for Steam Cartridges to read and unlock appropriate achievement on Steam 
+We point Steams Minecraft Shortcut at it and launch the game with it to maintain tracking of play time
+if Steam Cartridges is pointed directly at Minecrafts latest.log file it causes a crash, the PowerShell wrapper handles this by sifting trough the log file in the background, running only while the game is running\
 \
-it is also required for logging to work that a gamerule show_advancement_messages is set to true (it is set to true by default so don't worry, if you see advancements in chat it will work)\
+##Important:
+for logging to work it is required that a gamerule `show_advancement_messages` is set to `true` (it is set to `true by default` so don't worry, if you see advancements in chat it will work)\
 \
-there is no way, as far as i looked, to differentiate between what advancements are unlocked on which world, please keep that in mind\
+**there is no way, as far as i looked, to differentiate between what advancements are unlocked on which world**, please keep that in mind\
 for example:\
 you close your survival world, open a creative one and kill the ender dragon, the advancement will pop up in chat, causing it to be unlocked on Steam\
 if you want to prevent this from happening set gamerule show_advancement_messages to false on worlds where you don't want to earn steam achievements on
 
 **tl;dr**\
-mc-wrapper.ps1 handles logging and is unfortunately required \
-/gamerule show_advancement_messages false = no steam achievements while you play on that world\
-/gamerule show_advancement_messages true= steam achievements unlock as well, this is the default for all worlds made
+`mc-wrapper.ps1` handles achievement logging and is unfortunately required, it also handles launching minecraft and should be set as the program in steam \
+`/gamerule show_advancement_messages false` = no steam achievements are gained while you play on that world\
+`/gamerule show_advancement_messages true` = steam achievements unlock as well, this is the default for all worlds made
 
 ## Install
 
