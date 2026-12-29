@@ -1,6 +1,6 @@
 # Minecraft (java) [Achievement pack](https://github.com/gunCannoli/steam-cartridges/blob/main/Achievements.md#achievement-packs) for [Steam Cartridges](https://github.com/gunCannoli/steam-cartridges)
 
-##Contains:\
+## Contains:\
 Achievement pack with Icons, ingame descriptions and Achievements Global Unlock % (not exactly accurate as I could not find much data)\
 A Wrapper that manages logging of achievements\
 \
