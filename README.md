@@ -3,8 +3,9 @@
 ## Contains:
 Achievement pack with Icons, ingame descriptions and Achievements Global Unlock % (not exactly accurate as I could not find much data)\
 A Wrapper that manages logging of achievements
-## Achievement Detection:
-A PowerShell wrapper scans games latest.log for chat logs of "[System] [CHAT] X has made the advancement [Achievement Name]" and logs just the advancement name to .minecraft/logs/my-advancements.log for Steam Cartridges to read and unlock appropriate achievement on Steam 
+
+## Achievement Detection and inner workings:
+A PowerShell wrapper `mc-wrapper.ps1` scans games latest.log for chat logs of `"[System] [CHAT] X has made the advancement [Achievement Name]"` and logs just the advancement name to `.minecraft/logs/my-advancements.log` for Steam Cartridges to read and unlock appropriate achievement on Steam 
 We point Steams Minecraft Shortcut at it and launch the game with it to maintain tracking of play time
 if Steam Cartridges is pointed directly at Minecrafts latest.log file it causes a crash, the PowerShell wrapper handles this by sifting trough the log file in the background, running only while the game is running
 
